@@ -1,0 +1,32 @@
+CompileFlags:
+  Remove: [-m*, -f*]
+
+  BuiltinHeaders: QueryDriver
+
+Diagnostics:
+  ClangTidy:
+    FastCheckFilter: None
+
+  UnusedIncludes: Strict
+  MissingIncludes: Strict
+  Includes:
+    AnalyzeAngledIncludes: true
+
+Index:
+  Background: Build
+  StandardLibrary: true
+
+Completion:
+  AllScopes: true
+  ArgumentLists: FullPlaceholders
+  HeaderInsertion: IWYU
+  CodePatterns: All
+
+InlayHints:
+  Enabled: true
+  ParameterNames: true
+  DeducedTypes: true
+  Designators: true
+  BlockEnd: true
+  DefaultArguments: true
+  TypeNameLimit: 0
