@@ -18,4 +18,9 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
 
-extern "C" void app_main() {}
+#include "core/core.hpp"
+
+extern "C" void app_main() {
+    core core_object;
+    core_object.run();
+}

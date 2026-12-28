@@ -14,5 +14,11 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-idf_component_register(SRC_DIRS "."
-                    INCLUDE_DIRS ".")
+idf_component_register(
+        SRC_DIRS
+            "."
+            "core/"
+
+        INCLUDE_DIRS
+            "."
+)
