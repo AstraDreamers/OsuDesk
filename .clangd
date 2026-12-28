@@ -1,3 +1,4 @@
+---
 CompileFlags:
   Remove: [-m*, -f*]
 

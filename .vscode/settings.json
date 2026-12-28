@@ -31,5 +31,6 @@
     "IDF_TARGET": "esp32s3",
     "ADF_PATH": "/home/amamiya_nikamaho/.espressif/tools/esp-adf"
   },
-  "idf.flashType": "JTAG"
+  "idf.flashType": "JTAG",
+  "cSpell.words": ["IWYU"]
 }
