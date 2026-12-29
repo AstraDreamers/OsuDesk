@@ -25,35 +25,37 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
-namespace core_cfg {
-    inline constexpr auto core_0_stack_size{8192U};
-    inline constexpr auto core_1_stack_size{8192U};
-    inline constexpr auto task_0_name{"Core 0 Task"};
-    inline constexpr auto task_1_name{"Core 1 Task"};
-    inline constexpr auto task_priority_default{5U};
-} // namespace core_cfg
+namespace core {
+    namespace core_cfg {
+        inline constexpr auto core_0_stack_size{8192U};
+        inline constexpr auto core_1_stack_size{8192U};
+        inline constexpr auto task_0_name{"Core 0 Task"};
+        inline constexpr auto task_1_name{"Core 1 Task"};
+        inline constexpr auto task_priority_default{5U};
+    } // namespace core_cfg
 
-class core {
-public:
-    core();
-    ~core();
+    class core {
+    public:
+        core();
+        ~core();
 
-    core(const core &)            = delete;
-    core &operator=(const core &) = delete;
-    core(core &&)                 = delete;
-    core &operator=(core &&)      = delete;
+        core(const core &)            = delete;
+        core &operator=(const core &) = delete;
+        core(core &&)                 = delete;
+        core &operator=(core &&)      = delete;
 
-    bool run();
-    void stop();
+        bool run();
+        void stop();
 
-private:
-    static void task_core_0(void *pv_parameters);
-    static void task_core_1(void *pv_parameters);
+    private:
+        static void task_core_0(void *pv_parameters);
+        static void task_core_1(void *pv_parameters);
 
-    void run_core_0();
-    void run_core_1();
+        void run_core_0();
+        void run_core_1();
 
-    TaskHandle_t      task_handle_core_0{nullptr};
-    TaskHandle_t      task_handle_core_1{nullptr};
-    std::atomic<bool> running{false};
+        TaskHandle_t      task_handle_core_0{nullptr};
+        TaskHandle_t      task_handle_core_1{nullptr};
+        std::atomic<bool> running{false};
+    };
 };

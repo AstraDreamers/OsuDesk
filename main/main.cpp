@@ -21,6 +21,6 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include "core/core.hpp"
 
 extern "C" void app_main() {
-    core core_object;
-    core_object.run();
+    core::core core;
+    core.run();
 }

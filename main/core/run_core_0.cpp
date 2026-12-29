@@ -23,7 +23,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include "freertos/idf_additions.h"
 #include "portmacro.h"
 
-void core::run_core_0() {
+void core::core::run_core_0() {
     while (running.load()) {
         vTaskDelay(portMAX_DELAY);
     }

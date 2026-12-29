@@ -24,11 +24,11 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include "freertos/projdefs.h"
 #include "freertos/task.h"
 
-core::core() = default;
+core::core::core() = default;
 
-core::~core() { stop(); }
+core::core::~core() { stop(); }
 
-bool core::run() {
+bool core::core::run() {
     if (running.exchange(true)) {
         return false;
     }
@@ -46,7 +46,7 @@ bool core::run() {
     return true;
 }
 
-void core::stop() {
+void core::core::stop() {
     running.store(false);
 
     while (task_handle_core_0 != nullptr || task_handle_core_1 != nullptr) {
@@ -54,14 +54,14 @@ void core::stop() {
     }
 }
 
-void core::task_core_0(void *pv_parameters) {
+void core::core::task_core_0(void *pv_parameters) {
     auto *self{static_cast<core *>(pv_parameters)};
     self->run_core_0();
     self->task_handle_core_1 = nullptr;
     vTaskDelete(nullptr);
 }
 
-void core::task_core_1(void *pv_parameters) {
+void core::core::task_core_1(void *pv_parameters) {
     auto *self{static_cast<core *>(pv_parameters)};
     self->run_core_1();
     self->task_handle_core_1 = nullptr;
