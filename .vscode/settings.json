@@ -32,5 +32,6 @@
     "ADF_PATH": "/home/amamiya_nikamaho/.espressif/tools/esp-adf"
   },
   "idf.flashType": "JTAG",
-  "cSpell.words": ["IWYU"]
+  "cSpell.words": ["IWYU", "LOGI", "netif"],
+  "idf.port": "/dev/ttyACM0"
 }

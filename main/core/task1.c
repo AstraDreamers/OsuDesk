@@ -18,9 +18,20 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
 
-#include "core/core.hpp"
+#include <stdio.h>
 
-extern "C" void app_main() {
-    core::core core;
-    core.run();
+#include "core.h"
+#include "freertos/idf_additions.h"
+#include "freertos/projdefs.h"
+
+
+void core_run_task_1(void *pv_parameters) {
+    [[maybe_unused]] core_handle_t *core_handle = (core_handle_t *) pv_parameters;
+
+    while (true) {
+        printf("Core 1 running!\n");
+        vTaskDelay(pdMS_TO_TICKS(1000U));
+    }
+
+    vTaskDelete(nullptr);
 }

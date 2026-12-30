@@ -18,13 +18,28 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
 
-#include "core.hpp"
+#ifndef CORE_H
+#define CORE_H
+
+#include <stdint.h>
 
 #include "freertos/idf_additions.h"
 #include "portmacro.h"
 
-void core::core::run_core_0() {
-    while (running.load()) {
-        vTaskDelay(portMAX_DELAY);
-    }
-}
+static constexpr uint32_t    core_task_0_size           = 8192U;
+static constexpr uint32_t    core_task_1_size           = 8192U;
+static constexpr char        core_task_0_name[]         = "Core 0 Task";
+static constexpr char        core_task_1_name[]         = "Core 1 Task";
+static constexpr UBaseType_t core_task_default_priority = 1U;
+
+typedef struct {
+    TaskHandle_t task_handle_0;
+    TaskHandle_t task_handle_1;
+} core_handle_t;
+
+void core_init(core_handle_t *core_handle);
+void core_run(core_handle_t *core_handle);
+void core_run_task_0(void *pv_parameters);
+void core_run_task_1(void *pv_parameters);
+
+#endif
