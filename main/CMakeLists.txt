@@ -18,6 +18,7 @@ idf_component_register(
         SRC_DIRS
             "src/"
             "src/core/"
+            "src/lcd/"
 
         INCLUDE_DIRS
             "include/"

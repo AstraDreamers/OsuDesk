@@ -21,15 +21,16 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include "core/core.h"
 #include "freertos/idf_additions.h"
 #include "freertos/task.h"
+#include "settings.h"
 
-void core_init(core_handle_t *core_handle) {
-    core_handle->task_handle_0 = nullptr;
-    core_handle->task_handle_1 = nullptr;
+void core_init(core_handle_t *handle) {
+    handle->task_handle_0 = nullptr;
+    handle->task_handle_1 = nullptr;
 }
 
-void core_run(core_handle_t *core_handle) {
-    xTaskCreatePinnedToCore(core_run_task_0, core_task_0_name, core_task_0_size, core_handle,
-                            core_task_default_priority, &core_handle->task_handle_0, 0U);
-    xTaskCreatePinnedToCore(core_run_task_1, core_task_1_name, core_task_1_size, core_handle,
-                            core_task_default_priority, &core_handle->task_handle_1, 1U);
+void core_run(core_handle_t *handle) {
+    xTaskCreatePinnedToCore(core_run_task_0, core_task_0_name, core_task_0_size, handle, core_task_default_priority,
+                            &handle->task_handle_0, 0U);
+    xTaskCreatePinnedToCore(core_run_task_1, core_task_1_name, core_task_1_size, handle, core_task_default_priority,
+                            &handle->task_handle_1, 1U);
 }

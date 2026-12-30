@@ -18,18 +18,22 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
 
-#include <stdio.h>
-
 #include "core/core.h"
 #include "freertos/idf_additions.h"
 #include "freertos/projdefs.h"
+#include "lcd/lcd_backlight.h"
 
 void core_run_task_1(void *pv_parameters) {
     [[maybe_unused]] core_handle_t *core_handle = (core_handle_t *) pv_parameters;
 
+    lcd_backlight_init();
+
     while (true) {
-        printf("Core 1 running!\n");
-        vTaskDelay(pdMS_TO_TICKS(1000U));
+        lcd_backlight_set(4095);
+        vTaskDelay(pdMS_TO_TICKS(1500U));
+
+        lcd_backlight_set(0);
+        vTaskDelay(1500U);
     }
 
     vTaskDelete(nullptr);
