@@ -20,17 +20,15 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include <stdio.h>
 
-#include "core.h"
+#include "core/core.h"
 #include "freertos/idf_additions.h"
 #include "freertos/projdefs.h"
 
-void core_run_task_0(void *pv_parameters) {
+void core_run_task_1(void *pv_parameters) {
     [[maybe_unused]] core_handle_t *core_handle = (core_handle_t *) pv_parameters;
 
-    vTaskDelay(pdMS_TO_TICKS(500U));
-
     while (true) {
-        printf("Core 0 running!\n");
+        printf("Core 1 running!\n");
         vTaskDelay(pdMS_TO_TICKS(1000U));
     }
 

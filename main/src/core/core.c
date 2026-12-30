@@ -18,9 +18,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
 
-#include <stdio.h>
-
-#include "core.h"
+#include "core/core.h"
 #include "freertos/idf_additions.h"
 #include "freertos/task.h"
 

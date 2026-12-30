@@ -16,9 +16,9 @@
 
 idf_component_register(
         SRC_DIRS
-            "."
-            "core/"
+            "src/"
+            "src/core/"
 
         INCLUDE_DIRS
-            "."
+            "include/"
 )
