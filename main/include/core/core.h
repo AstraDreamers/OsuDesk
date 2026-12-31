@@ -25,14 +25,31 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include "freertos/idf_additions.h"
 
+/// @brief The handle for the core.
+///
 typedef struct {
     TaskHandle_t task_handle_0;
     TaskHandle_t task_handle_1;
 } core_handle_t;
 
+/// @brief Initialize core.
+///
+/// @param handle The core handle.
 void core_init(core_handle_t *handle);
+
+/// @brief Run the core.
+///
+/// @param handle The core handle.
 void core_run(core_handle_t *handle);
+
+/// @brief The task that runs on Core 0.
+///
+/// @param pv_parameters Custom parameters.
 void core_run_task_0(void *pv_parameters);
+
+/// @brief The task that runs on core 1.
+///
+/// @param pv_parameters Custom parameters.
 void core_run_task_1(void *pv_parameters);
 
 #endif

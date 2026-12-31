@@ -36,29 +36,39 @@ static constexpr uint8_t xpt2046_cmd_y  = 0x90;
 static constexpr uint8_t xpt2046_cmd_z1 = 0xB0;
 static constexpr uint8_t xpt2046_cmd_z2 = 0xC0;
 
-static uint8_t spi_exchange_byte(lcd_touch_handle_t *handle, uint8_t byte_tx) {
-    uint8_t byte_rx = 0U;
+/// @brief Pack 2 bytes sent form XPT2046 into a readable `uint16_t`.
+///
+/// @param high The high byte.
+/// @param low The low byte.
+/// @return uint16_t Returned value.
+static uint16_t xpt2046_pack_value(uint8_t high, uint8_t low) { return (((uint16_t) high << 8U) | low) >> 3U; }
+
+/// @brief Read XPT2046's one single channel in one SPI transaction.
+///
+/// @param handle The touch handle.
+/// @param command The command to send.
+/// @return uint16_t The returned value.
+static uint16_t xpt2046_read_channel(lcd_touch_handle_t *handle, uint8_t command) {
+    uint8_t byte_tx[3U] = {0};
+    uint8_t byte_rx[3U] = {0};
+
+    byte_tx[0U] = command;
 
     spi_transaction_t transaction = {
-            .length    = 8U,
-            .tx_buffer = &byte_tx,
-            .rx_buffer = &byte_rx,
+            .length    = 3U * 8U,
+            .tx_buffer = byte_tx,
+            .rx_buffer = byte_rx,
     };
 
     ESP_ERROR_CHECK(spi_device_transmit(handle->spi_handle, &transaction));
 
-    return byte_rx;
+    return xpt2046_pack_value(byte_rx[1U], byte_rx[2U]);
 }
 
-static uint16_t xpt2046_pack_value(uint8_t high, uint8_t low) { return (((uint16_t) high << 8U) | low) >> 3U; }
-
-static uint16_t xpt2046_read_channel(lcd_touch_handle_t *handle, uint8_t command) {
-    spi_exchange_byte(handle, command);
-    uint8_t high = spi_exchange_byte(handle, 0x00);
-    uint8_t low  = spi_exchange_byte(handle, 0x00);
-    return xpt2046_pack_value(high, low);
-}
-
+/// @brief Read all of the channels from XPT2046 in one SPI transaction.
+///
+/// @param handle The touch handle.
+/// @param report The touch report.
 static void xpt2046_read_full(lcd_touch_handle_t *handle, lcd_touch_report_t *report) {
     uint8_t byte_tx[12U] = {0};
     uint8_t byte_rx[12U] = {0};
@@ -96,7 +106,7 @@ void lcd_touch_init(lcd_touch_handle_t *handle) {
             .clock_speed_hz = lcd_touch_spi_speed,
             .mode           = lcd_touch_spi_mode,
             .spics_io_num   = lcd_pinout_tcs,
-            .queue_size     = 1,
+            .queue_size     = lcd_touch_spi_max_queue_sz,
     };
 
     ESP_ERROR_CHECK(spi_bus_initialize(SPI3_HOST, &bus_cfg, SPI_DMA_CH_AUTO));

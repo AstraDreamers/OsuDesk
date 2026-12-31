@@ -25,7 +25,13 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include <stdint.h>
 
+/// @brief Initialize LCD Backlight.
+///
 void lcd_backlight_init();
+
+/// @brief Set target brightness, and then the backlight will fade to that value.
+///
+/// @param target_brightness The target brightness that you want to set.
 void lcd_backlight_set(uint32_t target_brightness);
 
 #endif

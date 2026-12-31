@@ -41,6 +41,7 @@ static constexpr gpio_num_t lcd_pinout_tirq = GPIO_NUM_8;
 static constexpr int32_t lcd_touch_spi_speed           = 1000000;
 static constexpr int32_t lcd_touch_spi_mode            = 0;
 static constexpr int32_t lcd_touch_spi_max_transfer_sz = 4096;
+static constexpr int32_t lcd_touch_spi_max_queue_sz    = 2;
 
 /// Backlight Section
 static constexpr ledc_timer_t     lcd_backlight_timer             = LEDC_TIMER_0;

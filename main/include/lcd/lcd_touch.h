@@ -27,10 +27,14 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include "driver/spi_master.h"
 
+/// @brief The handle for LCD Touch.
+///
 typedef struct {
     spi_device_handle_t spi_handle;
 } lcd_touch_handle_t;
 
+/// @brief The report that contains read value from XPT2046.
+///
 typedef struct {
     uint16_t x;
     uint16_t y;
@@ -39,7 +43,15 @@ typedef struct {
     bool     touched;
 } lcd_touch_report_t;
 
-void               lcd_touch_init(lcd_touch_handle_t *handle);
+/// @brief Initialize LCD's XPT2046 Touch.
+///
+/// @param handle The touch handle.
+void lcd_touch_init(lcd_touch_handle_t *handle);
+
+/// @brief Get the touch report from XPT2046.
+///
+/// @param handle The touch handle.
+/// @return lcd_touch_report_t The touch report that contains reading results.
 lcd_touch_report_t lcd_touch_get(lcd_touch_handle_t *handle);
 
 #endif
