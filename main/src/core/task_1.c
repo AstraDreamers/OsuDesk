@@ -20,19 +20,33 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 // Happy new year 2027!
 
+#include <stdio.h>
+
 #include "core/core.h"
 #include "freertos/idf_additions.h"
+#include "freertos/projdefs.h"
 #include "lcd/lcd_backlight.h"
-#include "portmacro.h"
+#include "lcd/lcd_touch.h"
 
 void core_run_task_1(void *pv_parameters) {
     [[maybe_unused]] core_handle_t *core_handle = (core_handle_t *) pv_parameters;
 
+    lcd_touch_handle_t touch_handle;
+
     lcd_backlight_init();
-    lcd_backlight_set(4095);
+    lcd_touch_init(&touch_handle);
 
     while (true) {
-        vTaskDelay(portMAX_DELAY);
+        auto report = lcd_touch_get(&touch_handle);
+
+        if (report.touched == true) {
+            lcd_backlight_set(4095U);
+            printf("x: %d\ty: %d\tz1: %d\tz2: %d\n", report.x, report.y, report.z1, report.z2);
+        } else {
+            lcd_backlight_set(0U);
+        }
+
+        vTaskDelay(pdMS_TO_TICKS(10U));
     }
 
     vTaskDelete(nullptr);

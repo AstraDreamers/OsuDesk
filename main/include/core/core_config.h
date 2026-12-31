@@ -24,6 +24,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #define CORE_CONFIG_H
 
 #include <stdint.h>
+
 #include "portmacro.h"
 
 static constexpr uint32_t    core_task_0_size           = 8192U;

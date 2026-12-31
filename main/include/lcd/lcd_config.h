@@ -24,10 +24,23 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #define LCD_CONFIG_H
 
 #include <stdint.h>
+
 #include "hal/ledc_types.h"
+#include "soc/gpio_num.h"
 
 /// Pinout Section
 static constexpr int32_t lcd_pinout_led = 5;
+
+static constexpr int32_t    lcd_pinout_tclk = 15;
+static constexpr int32_t    lcd_pinout_tcs  = 16;
+static constexpr int32_t    lcd_pinout_tdin = 17;
+static constexpr int32_t    lcd_pinout_tdo  = 18;
+static constexpr gpio_num_t lcd_pinout_tirq = GPIO_NUM_8;
+
+/// Touch Section
+static constexpr int32_t lcd_touch_spi_speed           = 1000000;
+static constexpr int32_t lcd_touch_spi_mode            = 0;
+static constexpr int32_t lcd_touch_spi_max_transfer_sz = 4096;
 
 /// Backlight Section
 static constexpr ledc_timer_t     lcd_backlight_timer             = LEDC_TIMER_0;
@@ -35,6 +48,6 @@ static constexpr ledc_mode_t      lcd_backlight_speed_mode        = LEDC_LOW_SPE
 static constexpr ledc_channel_t   lcd_backlight_channel           = LEDC_CHANNEL_0;
 static constexpr ledc_timer_bit_t lcd_backlight_duty_resolution   = LEDC_TIMER_12_BIT;
 static constexpr uint32_t         lcd_backlight_frequency         = 10000U;
-static constexpr int32_t          lcd_backlight_default_fade_time = 1000;
+static constexpr int32_t          lcd_backlight_default_fade_time = 100;
 
 #endif

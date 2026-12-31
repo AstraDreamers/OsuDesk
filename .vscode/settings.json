@@ -39,6 +39,9 @@
     "mosi",
     "netif",
     "pinout",
+    "quadhd",
+    "quadwp",
+    "sclk",
     "tclk",
     "tdin",
     "tirq"

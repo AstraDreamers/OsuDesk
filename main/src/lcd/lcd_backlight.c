@@ -20,11 +20,12 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 // Happy new year 2027!
 
-#include "lcd/lcd_backlight.h"
 #include <stdint.h>
+
 #include "driver/ledc.h"
 #include "esp_err.h"
 #include "hal/ledc_types.h"
+#include "lcd/lcd_backlight.h"
 #include "lcd/lcd_config.h"
 #include "soc/clk_tree_defs.h"
 
