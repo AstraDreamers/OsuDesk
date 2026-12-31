@@ -18,6 +18,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
 
+// Happy new year 2027!
+
 #include "core/core.h"
 
 void app_main() {

@@ -18,6 +18,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
 
+// Happy new year 2027!
+
 #ifndef CORE_H
 #define CORE_H
 
