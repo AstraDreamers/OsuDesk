@@ -23,7 +23,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include "driver/ledc.h"
 #include "esp_err.h"
 #include "hal/ledc_types.h"
-#include "settings.h"
+#include "lcd/lcd_config.h"
 #include "soc/clk_tree_defs.h"
 
 void lcd_backlight_init() {

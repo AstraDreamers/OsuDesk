@@ -19,9 +19,9 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
 #include "core/core.h"
+#include "core/core_config.h"
 #include "freertos/idf_additions.h"
 #include "freertos/task.h"
-#include "settings.h"
 
 void core_init(core_handle_t *handle) {
     handle->task_handle_0 = nullptr;
