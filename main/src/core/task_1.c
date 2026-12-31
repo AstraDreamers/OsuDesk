@@ -20,20 +20,17 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include "core/core.h"
 #include "freertos/idf_additions.h"
-#include "freertos/projdefs.h"
 #include "lcd/lcd_backlight.h"
+#include "portmacro.h"
 
 void core_run_task_1(void *pv_parameters) {
     [[maybe_unused]] core_handle_t *core_handle = (core_handle_t *) pv_parameters;
 
     lcd_backlight_init();
+    lcd_backlight_set(4095);
 
     while (true) {
-        lcd_backlight_set(4095);
-        vTaskDelay(pdMS_TO_TICKS(1500U));
-
-        lcd_backlight_set(0);
-        vTaskDelay(1500U);
+        vTaskDelay(portMAX_DELAY);
     }
 
     vTaskDelete(nullptr);
