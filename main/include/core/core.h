@@ -24,12 +24,14 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #define CORE_H
 
 #include "freertos/idf_additions.h"
+#include "lcd/lcd_touch.h"
 
 /// @brief The handle for the core.
 ///
 typedef struct {
-    TaskHandle_t task_handle_0;
-    TaskHandle_t task_handle_1;
+    TaskHandle_t       task_handle_0;
+    TaskHandle_t       task_handle_1;
+    lcd_touch_handle_t lcd_touch_handle;
 } core_handle_t;
 
 /// @brief Initialize core.

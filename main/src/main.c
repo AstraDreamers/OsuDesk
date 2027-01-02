@@ -24,5 +24,6 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 void app_main() {
     static core_handle_t core_handle;
+    core_init(&core_handle);
     core_run(&core_handle);
 }
